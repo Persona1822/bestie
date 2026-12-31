@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year, Bestie ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --pink: #ff9ed8;
+    --gold: #ffda91;
+    --purple: #ba9cff;
+    --text: #fff4ff;
+    --muted: #d4c4e3;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    color: var(--text);
+    background:
+        radial-gradient(ellipse at 75% 20%, #503064, transparent 45%),
+        radial-gradient(ellipse at 10% 80%, #292056, transparent 45%),
+        #100d22;
+    background-attachment: fixed;
+    overflow-x: hidden;
+}
+
+canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+#stars { z-index: -1; }
+#fireworks { z-index: 5; }
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 25px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid #ffffff25;
+}
+
+.logo {
+    font: 24px Georgia, serif;
+    color: var(--gold);
+}
+
+.badge {
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: var(--muted);
+}
+
+.hero {
+    min-height: 65vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    padding: 55px 0;
+}
+
+.hero-text {
+    flex: 1;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+h1 {
+    font: 400 clamp(55px, 8vw, 105px)/0.95 Georgia, serif;
+    letter-spacing: -4px;
+    margin: 22px 0;
+}
+
+h1 em {
+    color: var(--pink);
+}
+
+.intro {
+    font-size: 18px;
+    line-height: 1.7;
+    color: var(--muted);
+    max-width: 480px;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+button, .upload {
+    font: bold 14px Arial, sans-serif;
+    color: var(--text);
+    background: #ffffff10;
+    border: 1px solid #ffffff35;
+    border-radius: 30px;
+    padding: 13px 22px;
+    cursor: pointer;
+    transition: transform .2s, background .2s;
+}
+
+button:hover, .upload:hover {
+    transform: translateY(-3px);
+    background: #ffffff22;
+}
+
+button:focus-visible, .upload:focus-within {
+    outline: 3px solid var(--gold);
+    outline-offset: 4px;
+}
+
+.primary {
+    background: var(--gold);
+    color: #24172d;
+    border: none;
+}
+
+.primary:hover {
+    background: #ffe8b6;
+}
+
+.orb {
+    position: relative;
+    width: min(38vw, 390px);
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.ring {
+    position: absolute;
+    inset: 5%;
+    border: 1px solid #e4b7ff55;
+    border-radius: 50%;
+    animation: spin 24s linear infinite;
+}
+
+.ring:nth-child(2) {
+    inset: 15%;
+    border: 1px dashed #ffda9166;
+    animation: spin 18s linear infinite reverse;
+}
+
+.ring:nth-child(3) {
+    inset: 23%;
+    border-color: #ffda9133;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.year {
+    font: clamp(65px, 10vw, 135px) Georgia, serif;
+    letter-spacing: -8px;
+    color: var(--gold);
+    text-shadow: 0 0 35px #ffda9170;
+}
+
+.orb-star {
+    position: absolute;
+    color: var(--gold);
+    font-size: 30px;
+    animation: twinkle 2s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: .4; transform: scale(.8); }
+    to { opacity: 1; transform: scale(1.2); }
+}
+
+section {
+    margin-bottom: 50px;
+}
+
+.section-title {
+    font: 400 clamp(32px, 5vw, 48px) Georgia, serif;
+    color: var(--gold);
+    margin-bottom: 10px;
+}
+
+.section-description {
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 22px;
+}
+
+.wishes, .gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.card {
+    background: #ffffff09;
+    border: 1px solid #ffffff25;
+    border-radius: 20px;
+    padding: 24px;
+    transition: transform .25s, border-color .25s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: var(--pink);
+}
+
+.card h3 {
+    font: 26px Georgia, serif;
+    margin: 12px 0;
+}
+
+.card p {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.memory-section {
+    padding: 28px;
+    border-radius: 28px;
+    background: #ffffff07;
+    border: 1px solid #ffffff20;
+}
+
+.memory {
+    border: 1px solid #ffffff25;
+    background: #211831;
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+    padding: 0;
+    text-align: left;
+    font-weight: normal;
+}
+
+.memory:hover {
+    background: #30213e;
+}
+
+.photo {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    display: block;
+    object-fit: cover;
+}
+
+.placeholder {
+    aspect-ratio: 4 / 3;
+    display: grid;
+    place-items: center;
+    font-size: 45px;
+    background: linear-gradient(135deg, #654575, #302448);
+}
+
+.memory-caption {
+    display: block;
+    padding: 16px;
+}
+
+.memory-caption strong {
+    display: block;
+    font: 22px Georgia, serif;
+    margin-bottom: 5px;
+}
+
+.memory-caption small {
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+.upload {
+    display: inline-block;
+    margin-top: 20px;
+}
+
+.upload input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.note {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 8px;
+}
+
+dialog {
+    width: min(500px, calc(100% - 30px));
+    max-height: 90vh;
+    overflow: auto;
+    border: 1px solid #e4a9ec66;
+    border-radius: 24px;
+    background: #251b37;
+    color: var(--text);
+    padding: 30px;
+    box-shadow: 0 20px 80px #0007;
+}
+
+dialog::backdrop {
+    background: #10091ac9;
+    backdrop-filter: blur(5px);
+}
+
+dialog h2 {
+    font: 38px Georgia, serif;
+    color: var(--gold);
+    margin: 12px 0;
+}
+
+dialog p {
+    color: var(--muted);
+    line-height: 1.7;
+    margin: 14px 0;
+}
+
+.close {
+    float: right;
+    padding: 8px 12px;
+}
+
+#photoDialog {
+    width: min(800px, calc(100% - 30px));
+}
+
+#largePhoto {
+    width: 100%;
+    max-height: 60vh;
+    object-fit: contain;
+    border-radius: 12px;
+    margin-top: 12px;
+}
+
+footer {
+    border-top: 1px solid #ffffff25;
+    text-align: center;
+    color: var(--muted);
+    padding: 25px 0;
+}
+
+@media (max-width: 700px) {
+    .hero {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 35px 0;
+    }
+
+    .orb {
+        width: 260px;
+        align-self: center;
+    }
+
+    .wishes, .gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .memory-section {
+        padding: 16px;
+    }
+
+    .container {
+        padding: 18px;
+    }
+
+    .badge {
+        font-size: 9px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+.scrapbook {
+    max-width: 950px;
+    margin: 50px auto;
+    padding: 32px;
+    border: 2px solid #e8c48a;
+    border-radius: 28px;
+    background: linear-gradient(145deg, #342344, #1b142e);
+    box-shadow:
+        0 0 0 6px #e8c48a18,
+        0 0 35px #e8c48a30,
+        0 20px 60px #0006;
+}
+
+.scrapbook-heading {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.scrapbook-heading h2 {
+    font: 42px Georgia, serif;
+    color: #ffda91;
+    margin: 12px 0;
+}
+
+.scrapbook-heading p {
+    color: #dfcde8;
+    line-height: 1.6;
+}
+
+.memory-collage {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr;
+    grid-template-rows: repeat(2, 190px);
+    gap: 14px;
+}
+
+.memory-frame {
+    position: relative;
+    overflow: hidden;
+    border: 3px solid #d6b27d;
+    border-radius: 15px;
+    background: #493354;
+    box-shadow: 0 5px 15px #0005;
+}
+
+.memory-frame:first-child {
+    grid-row: span 2;
+}
+.memory-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    background: #211831;
+    transition: transform .5s ease;
+}
+
+
+
+
+.memory-frame:hover img {
+    transform: scale(1.07);
+}
+
+.memory-frame figcaption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 25px 10px 12px;
+    text-align: center;
+    background: linear-gradient(transparent, #180d22cc);
+    color: #fff1dd;
+    font: italic 18px Georgia, serif;
+}
+
+.scrapbook-footer {
+    text-align: center;
+    color: #ffda91;
+    font: italic 22px Georgia, serif;
+    margin-top: 25px;
+}
+
+@media (max-width: 700px) {
+    .scrapbook {
+        padding: 16px;
+    }
+
+    .memory-collage {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: auto;
+        gap: 10px;
+    }
+
+    .memory-frame {
+        aspect-ratio: 4 / 3;
+    }
+
+    .memory-frame:first-child {
+        grid-column: span 2;
+        grid-row: auto;
+    }
+
+    .memory-frame:last-child {
+        grid-column: span 2;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .memory-frame img {
+        transition: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="stars" aria-hidden="true"></canvas>
+<canvas id="fireworks" aria-hidden="true"></canvas>
+
+<div class="container">
+
+<header>
+    <div class="logo">✦ Bestie Wishes</div>
+    <div class="badge">New Year Edition</div>
+</header>
+
+<main>
+
+<!-- CHANGE YOUR GREETING HERE -->
+<section class="hero">
+    <div class="hero-text">
+        <div class="eyebrow">A special wish for you</div>
+
+        <h1>Happy New<br>Year, <em>Bestie!</em></h1>
+
+        <p class="intro">
+            Another year of laughter, memories, crazy adventures
+            and beautiful moments with you. I'm so lucky to have
+            you as my best friend. ❤️
+        </p>
+
+        <div class="buttons">
+            <button class="primary" id="openLetter">
+                💌 Open Your Letter
+            </button>
+            <button id="celebrate">🎉 Celebrate</button>
+            <button id="show">🎆 Fireworks Show</button>
+        </div>
+
+        <p class="note">Tap anywhere on the page to create fireworks!</p>
+    </div>
+
+    <div class="orb" aria-label="Happy New Year 2027">
+        <div class="ring"></div>
+        <div class="ring"></div>
+        <div class="ring"></div>
+        <span class="orb-star" style="top:4%;left:32%">✦</span>
+        <span class="orb-star" style="right:5%;top:28%">✧</span>
+        <span class="orb-star" style="bottom:12%;left:16%">✦</span>
+        <div class="year">2027</div>
+    </div>
+</section>
+
+<!-- CUSTOMIZE YOUR WISHES -->
+<section>
+    <h2 class="section-title">My wishes for you ✨</h2>
+
+    <div class="wishes">
+        <article class="card">
+            <div>🌸</div>
+            <h3>More Happiness</h3>
+            <p>May your year be filled with smiles, peace and endless joy.</p>
+        </article>
+
+        <article class="card">
+            <div>🌟</div>
+            <h3>Dreams Come True</h3>
+            <p>May you achieve everything you have been working towards.</p>
+        </article>
+
+        <article class="card">
+            <div>❤️</div>
+            <h3>Forever Besties</h3>
+            <p>Here's to another year of our beautiful friendship.</p>
+        </article>
+    </div>
+</section>
+
+<!-- PHOTO MEMORIES SECTION -->
+<section class="scrapbook">
+
+    <div class="scrapbook-heading">
+        <div class="eyebrow">✦ Our precious moments ✦</div>
+
+        <h2>Our Memory Frame ❤️</h2>
+
+        <p>
+            Five beautiful memories, one amazing friendship.
+            Here's to many more moments together.
+        </p>
+    </div>
+
+    <div class="memory-collage">
+
+        <figure class="memory-frame">
+            <img src="photos/memory1.jpeg"
+                 alt="Our favorite memory">
+            <figcaption>Our Favorite Moment ❤️</figcaption>
+        </figure>
+
+        <figure class="memory-frame">
+            <img src="photos/memory2.jpeg"
+                 alt="Our second memory">
+            <figcaption>✨</figcaption>
+        </figure>
+
+        <figure class="memory-frame">
+            <img src="photos/memory3.jpeg"
+                 alt="Our third memory">
+            <figcaption>😂</figcaption>
+        </figure>
+
+        <figure class="memory-frame">
+            <img src="photos/memory4.jpeg"
+                 alt="Our fourth memory">
+            <figcaption>🌸</figcaption>
+        </figure>
+
+        <figure class="memory-frame">
+            <img src="photos/memory5.jpeg"
+                 alt="Our fifth memory">
+            <figcaption>Forever Besties 💕</figcaption>
+        </figure>
+
+    </div>
+
+    <div class="scrapbook-footer">
+        ✦ More memories in 2027 ✦
+    </div>
+
+</section>
+</main>
+
+<footer>
+    Made with love for my best friend ❤️ · 2027
+</footer>
+
+</div>
+
+<!-- YOUR PERSONAL LETTER -->
+<dialog id="letterDialog">
+    <button class="close" id="closeLetter" aria-label="Close letter">✕</button>
+
+    <div class="eyebrow">A letter for you</div>
+    <h2>Dear Bestie,</h2>
+
+    <p>
+        Thank you for being my safe place, my biggest cheerleader,
+        and the person who makes ordinary days feel special.
+    </p>
+
+    <p>
+        I hope this new year brings you happiness, good health,
+        peace and everything your heart wishes for.
+    </p>
+
+    <p>
+        No matter where life takes us, I hope we keep making
+        unforgettable memories together.
+    </p>
+
+    <p style="color:var(--pink);font:italic 24px Georgia,serif">
+        Happy New Year! With love ❤️
+    </p>
+</dialog>
+
+<!-- LARGE PHOTO VIEWER -->
+<dialog id="photoDialog">
+    <button class="close" id="closePhoto" aria-label="Close photo">✕</button>
+    <div style="clear:both"></div>
+
+    <img id="largePhoto" alt="">
+    <h2 id="photoTitle"></h2>
+    <p id="photoDescription"></p>
+
+    <div class="buttons">
+        <button id="prevPhoto">← Previous</button>
+        <button id="nextPhoto">Next →</button>
+    </div>
+</dialog>
+
+<script>
+// ==================================================
+// 1. CUSTOMIZE YOUR PHOTO MEMORIES HERE
+// ==================================================
+// Create a folder named "photos" beside index.html.
+// Put your pictures inside it.
+// Change the filenames, titles and descriptions below.
+
+const memories = [
+    {
+        src: "photos/memory1.jpeg",
+        title: "Our First Memory",
+        description: "The moment our friendship began. ❤️",
+        emoji: "💕"
+    },
+    {
+        src: "photos/memory2.jpeg",
+        title: "Our Best Adventure",
+        description: "A day I will always remember.",
+        emoji: "🌈"
+    },
+    {
+        src: "photos/memory3.jpeg",
+        title: "Favorite Selfie",
+        description: "Us being us, always laughing.",
+        emoji: "📸"
+    }
+];
+
+const gallery = document.getElementById("gallery");
+const photoDialog = document.getElementById("photoDialog");
+let currentPhoto = 0;
+
+function renderGallery() {
+    gallery.replaceChildren();
+
+    memories.forEach((memory, index) => {
+        const card = document.createElement("button");
+        card.className = "memory";
+
+        const image = document.createElement("img");
+        image.className = "photo";
+        image.alt = memory.title;
+        image.src = memory.src;
+
+        const placeholder = document.createElement("span");
+        placeholder.className = "placeholder";
+        placeholder.textContent = memory.emoji || "📷";
+        placeholder.hidden = true;
+        placeholder.style.display = "none";
+
+        image.onerror = () => {
+            image.style.display = "none";
+            placeholder.hidden = false;
+            placeholder.style.display = "grid";
+        };
+
+        const caption = document.createElement("span");
+        caption.className = "memory-caption";
+
+        const title = document.createElement("strong");
+        title.textContent = memory.title;
+
+        const description = document.createElement("small");
+        description.textContent = memory.description;
+
+        caption.append(title, description);
+        card.append(image, placeholder, caption);
+
+        card.onclick = () => openPhoto(index);
+        gallery.append(card);
+    });
+}
+
+function openPhoto(index) {
+    currentPhoto = (index + memories.length) % memories.length;
+
+    const memory = memories[currentPhoto];
+    const image = document.getElementById("largePhoto");
+
+    image.src = memory.src;
+    image.alt = memory.title;
+    image.style.display = "block";
+
+    image.onerror = () => {
+        image.style.display = "none";
+    };
+
+    document.getElementById("photoTitle").textContent = memory.title;
+    document.getElementById("photoDescription").textContent =
+        memory.description;
+
+    if (!photoDialog.open) photoDialog.showModal();
+}
+
+document.getElementById("photoInput").onchange = function () {
+    for (const file of this.files) {
+        if (!file.type.startsWith("image/")) continue;
+
+        memories.push({
+            src: URL.createObjectURL(file),
+            title: "New Memory",
+            description: file.name,
+            emoji: "❤️"
+        });
+    }
+
+    renderGallery();
+    this.value = "";
+};
+
+document.getElementById("closePhoto").onclick =
+    () => photoDialog.close();
+
+document.getElementById("prevPhoto").onclick =
+    () => openPhoto(currentPhoto - 1);
+
+document.getElementById("nextPhoto").onclick =
+    () => openPhoto(currentPhoto + 1);
+
+renderGallery();
+
+// ==================================================
+// 2. LETTER
+// ==================================================
+
+const letterDialog = document.getElementById("letterDialog");
+
+document.getElementById("openLetter").onclick =
+    () => letterDialog.showModal();
+
+document.getElementById("closeLetter").onclick =
+    () => letterDialog.close();
+
+// ==================================================
+// 3. STAR BACKGROUND
+// ==================================================
+
+const stars = document.getElementById("stars");
+const starCtx = stars.getContext("2d");
+
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+let width, height;
+
+function resize() {
+    width = innerWidth;
+    height = innerHeight;
+
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+
+    for (const c of [stars, canvas]) {
+        c.width = width * dpr;
+        c.height = height * dpr;
+        c.getContext("2d").setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    starCtx.clearRect(0, 0, width, height);
+
+    for (let i = 0; i < width * height / 3500; i++) {
+        starCtx.fillStyle =
+            `rgba(255,235,255,${Math.random() * .6 + .2})`;
+
+        starCtx.beginPath();
+        starCtx.arc(
+            Math.random() * width,
+            Math.random() * height,
+            Math.random() * 1.2 + .3,
+            0, Math.PI * 2
+        );
+        starCtx.fill();
+    }
+}
+
+addEventListener("resize", resize);
+resize();
+
+// ==================================================
+// 4. FIREWORKS
+// ==================================================
+
+const colors = [
+    "#ff9ed8",
+    "#ffda91",
+    "#ba9cff",
+    "#80dfff",
+    "#ff7878",
+    "#ffffff"
+];
+
+let particles = [];
+let rockets = [];
+let animation = 0;
+let showTimer = null;
+
+const reducedMotion =
+    matchMedia("(prefers-reduced-motion: reduce)");
+
+function randomColor() {
+    return colors[Math.floor(Math.random() * colors.length)];
+}
+
+function startAnimation() {
+    if (!animation) animation = requestAnimationFrame(draw);
+}
+
+function burst(x, y) {
+    if (reducedMotion.matches) return;
+
+    const color = randomColor();
+    const count = 90;
+
+    for (let i = 0; i < count; i++) {
+        const angle = i / count * Math.PI * 2;
+        const speed = 1.5 + Math.random() * 5;
+
+        particles.push({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            life: 45 + Math.random() * 35,
+            color,
+            trail: []
+        });
+    }
+
+    startAnimation();
+}
+
+function launch() {
+    if (reducedMotion.matches) return;
+
+    rockets.push({
+        x: width * (.1 + Math.random() * .8),
+        y: height + 10,
+        target: height * (.12 + Math.random() * .4),
+        vx: Math.random() * 1.5 - .75,
+        vy: -8 - Math.random() * 4,
+        color: randomColor()
+    });
+
+    startAnimation();
+}
+
+function draw() {
+    ctx.clearRect(0, 0, width, height);
+
+    for (let i = rockets.length - 1; i >= 0; i--) {
+        const r = rockets[i];
+
+        ctx.strokeStyle = r.color;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(r.x, r.y);
+        ctx.lineTo(r.x - r.vx * 3, r.y + 18);
+        ctx.stroke();
+
+        r.x += r.vx;
+        r.y += r.vy;
+
+        if (r.y <= r.target) {
+            rockets.splice(i, 1);
+            burst(r.x, r.y);
+        }
+    }
+
+    ctx.globalCompositeOperation = "lighter";
+
+    for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+
+        p.trail.push([p.x, p.y]);
+
+        if (p.trail.length > 5) p.trail.shift();
+
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vx *= .985;
+        p.vy = p.vy * .985 + .045;
+        p.life--;
+
+        if (p.life <= 0) {
+            particles.splice(i, 1);
+            continue;
+        }
+
+        ctx.globalAlpha = Math.min(1, p.life / 30);
+        ctx.strokeStyle = p.color;
+        ctx.fillStyle = p.color;
+        ctx.lineWidth = 1.7;
+
+        ctx.beginPath();
+
+        p.trail.forEach(([x, y], j) => {
+            if (j === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+        });
+
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 1.6, 0, Math.PI * 2);
+        ctx.fill();
+    }
+
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = "source-over";
+
+    if (particles.length || rockets.length) {
+        animation = requestAnimationFrame(draw);
+    } else {
+        animation = 0;
+    }
+}
+
+// Tap anywhere for fireworks.
+document.addEventListener("pointerdown", e => {
+    if (e.target.closest("button, label, dialog, input")) return;
+    if (document.querySelector("dialog[open]")) return;
+
+    burst(e.clientX, e.clientY);
+});
+
+// Start or stop the continuous fireworks show.
+document.getElementById("show").onclick = function () {
+    if (showTimer !== null) {
+        clearInterval(showTimer);
+        showTimer = null;
+        this.textContent = "🎆 Fireworks Show";
+    } else {
+        launch();
+        showTimer = setInterval(launch, 700);
+        this.textContent = "■ Stop Fireworks";
+    }
+};
+
+// Celebration button.
+document.getElementById("celebrate").onclick = () => {
+    for (let i = 0; i < 6; i++) {
+        setTimeout(launch, i * 250);
+    }
+
+    burst(width * .5, height * .35);
+};
+
+addEventListener("pagehide", () => {
+    if (showTimer !== null) {
+        clearInterval(showTimer);
+        showTimer = null;
+        document.getElementById("show").textContent =
+            "🎆 Fireworks Show";
+    }
+});
+</script>
+
+</body>
+</html>
