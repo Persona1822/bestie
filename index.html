@@ -7,14 +7,14 @@
 
 <style>
 * {
-    box-sizing: border-box;
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
 }
 
 :root {
-    --pink: #ff9ed8;
     --gold: #ffda91;
+    --pink: #ff9ed8;
     --purple: #ba9cff;
     --text: #fff4ff;
     --muted: #d4c4e3;
@@ -32,7 +32,7 @@ body {
     overflow-x: hidden;
 }
 
-canvas {
+#stars, #fireworks {
     position: fixed;
     inset: 0;
     width: 100%;
@@ -40,11 +40,18 @@ canvas {
     pointer-events: none;
 }
 
-#stars { z-index: -1; }
-#fireworks { z-index: 5; }
+#stars {
+    z-index: 0;
+}
+
+#fireworks {
+    z-index: 100;
+}
 
 .container {
-    max-width: 1100px;
+    position: relative;
+    z-index: 1;
+    max-width: 1150px;
     margin: auto;
     padding: 25px;
 }
@@ -53,7 +60,7 @@ header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 15px 0;
+    padding: 20px 0;
     border-bottom: 1px solid #ffffff25;
 }
 
@@ -63,7 +70,7 @@ header {
 }
 
 .badge {
-    font-size: 12px;
+    font-size: 11px;
     letter-spacing: 3px;
     color: var(--muted);
 }
@@ -73,7 +80,7 @@ header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 30px;
+    gap: 25px;
     padding: 55px 0;
 }
 
@@ -89,7 +96,7 @@ header {
 }
 
 h1 {
-    font: 400 clamp(55px, 8vw, 105px)/0.95 Georgia, serif;
+    font: 400 clamp(56px, 8vw, 108px)/0.95 Georgia, serif;
     letter-spacing: -4px;
     margin: 22px 0;
 }
@@ -102,7 +109,7 @@ h1 em {
     font-size: 18px;
     line-height: 1.7;
     color: var(--muted);
-    max-width: 480px;
+    max-width: 500px;
 }
 
 .buttons {
@@ -112,23 +119,23 @@ h1 em {
     margin-top: 25px;
 }
 
-button, .upload {
+button {
     font: bold 14px Arial, sans-serif;
     color: var(--text);
     background: #ffffff10;
     border: 1px solid #ffffff35;
     border-radius: 30px;
-    padding: 13px 22px;
+    padding: 14px 22px;
     cursor: pointer;
     transition: transform .2s, background .2s;
 }
 
-button:hover, .upload:hover {
+button:hover {
     transform: translateY(-3px);
     background: #ffffff22;
 }
 
-button:focus-visible, .upload:focus-within {
+button:focus-visible {
     outline: 3px solid var(--gold);
     outline-offset: 4px;
 }
@@ -143,9 +150,15 @@ button:focus-visible, .upload:focus-within {
     background: #ffe8b6;
 }
 
+.hint {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 15px;
+}
+
 .orb {
     position: relative;
-    width: min(38vw, 390px);
+    width: min(38vw, 410px);
     aspect-ratio: 1;
     display: grid;
     place-items: center;
@@ -176,7 +189,7 @@ button:focus-visible, .upload:focus-within {
 }
 
 .year {
-    font: clamp(65px, 10vw, 135px) Georgia, serif;
+    font: clamp(65px, 10vw, 140px) Georgia, serif;
     letter-spacing: -8px;
     color: var(--gold);
     text-shadow: 0 0 35px #ffda9170;
@@ -185,7 +198,7 @@ button:focus-visible, .upload:focus-within {
 .orb-star {
     position: absolute;
     color: var(--gold);
-    font-size: 30px;
+    font-size: 28px;
     animation: twinkle 2s ease-in-out infinite alternate;
 }
 
@@ -201,16 +214,10 @@ section {
 .section-title {
     font: 400 clamp(32px, 5vw, 48px) Georgia, serif;
     color: var(--gold);
-    margin-bottom: 10px;
+    margin-bottom: 20px;
 }
 
-.section-description {
-    color: var(--muted);
-    line-height: 1.6;
-    margin-bottom: 22px;
-}
-
-.wishes, .gallery {
+.wishes {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 18px;
@@ -239,76 +246,86 @@ section {
     line-height: 1.6;
 }
 
-.memory-section {
-    padding: 28px;
+/* BEAUTIFUL PHOTO FRAME */
+
+.scrapbook {
+    padding: 30px;
+    border: 2px solid var(--gold);
     border-radius: 28px;
-    background: #ffffff07;
-    border: 1px solid #ffffff20;
+    background: linear-gradient(145deg, #342344, #1b142e);
+    box-shadow:
+        0 0 0 6px #e8c48a18,
+        0 0 35px #e8c48a30,
+        0 20px 60px #0006;
 }
 
-.memory {
-    border: 1px solid #ffffff25;
-    background: #211831;
-    border-radius: 16px;
-    overflow: hidden;
-    cursor: pointer;
-    padding: 0;
-    text-align: left;
-    font-weight: normal;
+.scrapbook-heading {
+    text-align: center;
+    margin-bottom: 25px;
 }
 
-.memory:hover {
-    background: #30213e;
+.scrapbook-heading h2 {
+    font: 400 clamp(32px, 5vw, 48px) Georgia, serif;
+    color: var(--gold);
+    margin: 12px 0;
 }
 
-.photo {
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    display: block;
-    object-fit: cover;
+.scrapbook-heading p {
+    color: var(--muted);
+    line-height: 1.6;
 }
 
-.placeholder {
-    aspect-ratio: 4 / 3;
+.memory-collage {
     display: grid;
-    place-items: center;
-    font-size: 45px;
-    background: linear-gradient(135deg, #654575, #302448);
+    grid-template-columns: 1.3fr 1fr 1fr;
+    grid-template-rows: repeat(2, 200px);
+    gap: 14px;
 }
 
-.memory-caption {
+.memory-frame {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    border: 3px solid #d6b27d;
+    border-radius: 15px;
+    background: #211831;
+    box-shadow: 0 5px 15px #0005;
+}
+
+.memory-frame:first-child {
+    grid-row: span 2;
+}
+
+.memory-frame img {
     display: block;
-    padding: 16px;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    background: #211831;
 }
 
-.memory-caption strong {
-    display: block;
-    font: 22px Georgia, serif;
-    margin-bottom: 5px;
-}
-
-.memory-caption small {
-    color: var(--muted);
-    line-height: 1.5;
-}
-
-.upload {
-    display: inline-block;
-    margin-top: 20px;
-}
-
-.upload input {
+.memory-frame figcaption {
     position: absolute;
-    width: 1px;
-    height: 1px;
-    opacity: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 12px 8px;
+    text-align: center;
+    background: #180d22e6;
+    color: #fff1dd;
+    font: italic 17px Georgia, serif;
 }
 
-.note {
-    font-size: 12px;
-    color: var(--muted);
-    margin-top: 8px;
+.scrapbook-footer {
+    text-align: center;
+    color: var(--gold);
+    font: italic 22px Georgia, serif;
+    margin-top: 24px;
 }
+
+/* LETTER POPUP */
 
 dialog {
     width: min(500px, calc(100% - 30px));
@@ -319,6 +336,7 @@ dialog {
     background: #251b37;
     color: var(--text);
     padding: 30px;
+    margin: auto;
     box-shadow: 0 20px 80px #0007;
 }
 
@@ -330,7 +348,7 @@ dialog::backdrop {
 dialog h2 {
     font: 38px Georgia, serif;
     color: var(--gold);
-    margin: 12px 0;
+    margin: 15px 0;
 }
 
 dialog p {
@@ -344,16 +362,9 @@ dialog p {
     padding: 8px 12px;
 }
 
-#photoDialog {
-    width: min(800px, calc(100% - 30px));
-}
-
-#largePhoto {
-    width: 100%;
-    max-height: 60vh;
-    object-fit: contain;
-    border-radius: 12px;
-    margin-top: 12px;
+dialog .signature {
+    color: var(--pink);
+    font: italic 24px Georgia, serif;
 }
 
 footer {
@@ -364,6 +375,10 @@ footer {
 }
 
 @media (max-width: 700px) {
+    .container {
+        padding: 18px;
+    }
+
     .hero {
         flex-direction: column;
         align-items: flex-start;
@@ -375,16 +390,28 @@ footer {
         align-self: center;
     }
 
-    .wishes, .gallery {
+    .wishes {
         grid-template-columns: 1fr;
     }
 
-    .memory-section {
+    .scrapbook {
         padding: 16px;
     }
 
-    .container {
-        padding: 18px;
+    .memory-collage {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: auto;
+        gap: 10px;
+    }
+
+    .memory-frame {
+        height: 160px;
+    }
+
+    .memory-frame:first-child {
+        grid-column: span 2;
+        grid-row: auto;
+        height: 280px;
     }
 
     .badge {
@@ -396,120 +423,6 @@ footer {
     *, *::before, *::after {
         animation: none !important;
         transition: none !important;
-    }
-}
-.scrapbook {
-    max-width: 950px;
-    margin: 50px auto;
-    padding: 32px;
-    border: 2px solid #e8c48a;
-    border-radius: 28px;
-    background: linear-gradient(145deg, #342344, #1b142e);
-    box-shadow:
-        0 0 0 6px #e8c48a18,
-        0 0 35px #e8c48a30,
-        0 20px 60px #0006;
-}
-
-.scrapbook-heading {
-    text-align: center;
-    margin-bottom: 28px;
-}
-
-.scrapbook-heading h2 {
-    font: 42px Georgia, serif;
-    color: #ffda91;
-    margin: 12px 0;
-}
-
-.scrapbook-heading p {
-    color: #dfcde8;
-    line-height: 1.6;
-}
-
-.memory-collage {
-    display: grid;
-    grid-template-columns: 1.3fr 1fr 1fr;
-    grid-template-rows: repeat(2, 190px);
-    gap: 14px;
-}
-
-.memory-frame {
-    position: relative;
-    overflow: hidden;
-    border: 3px solid #d6b27d;
-    border-radius: 15px;
-    background: #493354;
-    box-shadow: 0 5px 15px #0005;
-}
-
-.memory-frame:first-child {
-    grid-row: span 2;
-}
-.memory-frame img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    object-position: center;
-    background: #211831;
-    transition: transform .5s ease;
-}
-
-
-
-
-.memory-frame:hover img {
-    transform: scale(1.07);
-}
-
-.memory-frame figcaption {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    padding: 25px 10px 12px;
-    text-align: center;
-    background: linear-gradient(transparent, #180d22cc);
-    color: #fff1dd;
-    font: italic 18px Georgia, serif;
-}
-
-.scrapbook-footer {
-    text-align: center;
-    color: #ffda91;
-    font: italic 22px Georgia, serif;
-    margin-top: 25px;
-}
-
-@media (max-width: 700px) {
-    .scrapbook {
-        padding: 16px;
-    }
-
-    .memory-collage {
-        grid-template-columns: repeat(2, 1fr);
-        grid-template-rows: auto;
-        gap: 10px;
-    }
-
-    .memory-frame {
-        aspect-ratio: 4 / 3;
-    }
-
-    .memory-frame:first-child {
-        grid-column: span 2;
-        grid-row: auto;
-    }
-
-    .memory-frame:last-child {
-        grid-column: span 2;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .memory-frame img {
-        transition: none;
     }
 }
 </style>
@@ -524,12 +437,13 @@ footer {
 
 <header>
     <div class="logo">✦ Bestie Wishes</div>
-    <div class="badge">New Year Edition</div>
+    <div class="badge">NEW YEAR 2027</div>
 </header>
 
 <main>
 
-<!-- CHANGE YOUR GREETING HERE -->
+<!-- EDIT YOUR GREETING HERE -->
+
 <section class="hero">
     <div class="hero-text">
         <div class="eyebrow">A special wish for you</div>
@@ -546,54 +460,78 @@ footer {
             <button class="primary" id="openLetter">
                 💌 Open Your Letter
             </button>
-            <button id="celebrate">🎉 Celebrate</button>
-            <button id="show">🎆 Fireworks Show</button>
+
+            <button id="celebrate">
+                🎉 Celebrate
+            </button>
+
+            <button id="show" aria-pressed="false">
+                🎆 Fireworks Show
+            </button>
         </div>
 
-        <p class="note">Tap anywhere on the page to create fireworks!</p>
+        <p class="hint">
+            ✨ Tap anywhere on the page for fireworks!
+        </p>
     </div>
 
-    <div class="orb" aria-label="Happy New Year 2027">
+    <div class="orb" aria-label="2027">
         <div class="ring"></div>
         <div class="ring"></div>
         <div class="ring"></div>
+
         <span class="orb-star" style="top:4%;left:32%">✦</span>
         <span class="orb-star" style="right:5%;top:28%">✧</span>
         <span class="orb-star" style="bottom:12%;left:16%">✦</span>
+
         <div class="year">2027</div>
     </div>
 </section>
 
-<!-- CUSTOMIZE YOUR WISHES -->
+<!-- EDIT YOUR WISHES HERE -->
+
 <section>
-    <h2 class="section-title">My wishes for you ✨</h2>
+    <h2 class="section-title">My Wishes for You ✨</h2>
 
     <div class="wishes">
+
         <article class="card">
             <div>🌸</div>
             <h3>More Happiness</h3>
-            <p>May your year be filled with smiles, peace and endless joy.</p>
+            <p>
+                May your year be filled with smiles,
+                peace and endless joy.
+            </p>
         </article>
 
         <article class="card">
             <div>🌟</div>
             <h3>Dreams Come True</h3>
-            <p>May you achieve everything you have been working towards.</p>
+            <p>
+                May you achieve everything you have
+                been working towards.
+            </p>
         </article>
 
         <article class="card">
             <div>❤️</div>
             <h3>Forever Besties</h3>
-            <p>Here's to another year of our beautiful friendship.</p>
+            <p>
+                Here's to another year of our
+                beautiful friendship.
+            </p>
         </article>
+
     </div>
 </section>
 
-<!-- PHOTO MEMORIES SECTION -->
+<!-- FIVE PERMANENT PHOTOS -->
+<!-- Upload memory1.jpg to memory5.jpg beside index.html -->
+
 <section class="scrapbook">
 
     <div class="scrapbook-heading">
-        <div class="eyebrow">✦ Our precious moments ✦</div>
+        <div class="eyebrow">✦ Our Little Scrapbook ✦</div>
 
         <h2>Our Memory Frame ❤️</h2>
 
@@ -606,42 +544,38 @@ footer {
     <div class="memory-collage">
 
         <figure class="memory-frame">
-            <img src="memory1.jpeg"
-                 alt="Our favorite memory">
+            <img src="memory1.jpg" alt="Our favorite memory">
             <figcaption>Our Favorite Moment ❤️</figcaption>
         </figure>
 
         <figure class="memory-frame">
-            <img src="memory2.jpeg"
-                 alt="Our second memory">
-            <figcaption>✨</figcaption>
+            <img src="memory2.jpg" alt="Our second memory">
+            <figcaption>Best Day Ever ✨</figcaption>
         </figure>
 
         <figure class="memory-frame">
-            <img src="memory3.jpeg"
-                 alt="Our third memory">
-            <figcaption>😂</figcaption>
+            <img src="memory3.jpg" alt="Our third memory">
+            <figcaption>Endless Laughs 😂</figcaption>
         </figure>
 
         <figure class="memory-frame">
-            <img src="memory4.jpeg"
-                 alt="Our fourth memory">
-            <figcaption>🌸</figcaption>
+            <img src="memory4.jpg" alt="Our fourth memory">
+            <figcaption>Our Adventures 🌸</figcaption>
         </figure>
 
         <figure class="memory-frame">
-            <img src="memory5.jpeg"
-                 alt="Our fifth memory">
+            <img src="memory5.jpg" alt="Our fifth memory">
             <figcaption>Forever Besties 💕</figcaption>
         </figure>
 
     </div>
 
     <div class="scrapbook-footer">
-        ✦ More memories in 2027 ✦
+        ✦ More Memories in 2027 ✦
     </div>
 
 </section>
+
 </main>
 
 <footer>
@@ -650,185 +584,73 @@ footer {
 
 </div>
 
-<!-- YOUR PERSONAL LETTER -->
+<!-- EDIT YOUR PERSONAL LETTER HERE -->
+
 <dialog id="letterDialog">
-    <button class="close" id="closeLetter" aria-label="Close letter">✕</button>
+    <button class="close" id="closeLetter" aria-label="Close letter">
+        ✕
+    </button>
 
     <div class="eyebrow">A letter for you</div>
-    <h2>Dear Bestie,</h2>
+
+    <h2>Dear Bestie ❤️</h2>
 
     <p>
-        Thank you for being my safe place, my biggest cheerleader,
-        and the person who makes ordinary days feel special.
+        Thank you for being my safe place,
+        my biggest cheerleader, and the person
+        who makes ordinary days feel special.
     </p>
 
     <p>
-        I hope this new year brings you happiness, good health,
-        peace and everything your heart wishes for.
+        I hope this new year brings you happiness,
+        good health, peace and everything your heart
+        wishes for.
     </p>
 
     <p>
-        No matter where life takes us, I hope we keep making
-        unforgettable memories together.
+        No matter where life takes us,
+        I hope we keep making unforgettable
+        memories together.
     </p>
 
-    <p style="color:var(--pink);font:italic 24px Georgia,serif">
+    <p class="signature">
         Happy New Year! With love ❤️
     </p>
 </dialog>
 
-<!-- LARGE PHOTO VIEWER -->
-<dialog id="photoDialog">
-    <button class="close" id="closePhoto" aria-label="Close photo">✕</button>
-    <div style="clear:both"></div>
-
-    <img id="largePhoto" alt="">
-    <h2 id="photoTitle"></h2>
-    <p id="photoDescription"></p>
-
-    <div class="buttons">
-        <button id="prevPhoto">← Previous</button>
-        <button id="nextPhoto">Next →</button>
-    </div>
-</dialog>
-
 <script>
-// ==================================================
-// 1. CUSTOMIZE YOUR PHOTO MEMORIES HERE
-// ==================================================
-// Create a folder named "photos" beside index.html.
-// Put your pictures inside it.
-// Change the filenames, titles and descriptions below.
+/* =========================
+   LETTER BUTTON
+========================= */
 
-const memories = [
-    {
-        src: "photos/memory1.jpeg",
-        title: "Our First Memory",
-        description: "The moment our friendship began. ❤️",
-        emoji: "💕"
-    },
-    {
-        src: "photos/memory2.jpeg",
-        title: "Our Best Adventure",
-        description: "A day I will always remember.",
-        emoji: "🌈"
-    },
-    {
-        src: "photos/memory3.jpeg",
-        title: "Favorite Selfie",
-        description: "Us being us, always laughing.",
-        emoji: "📸"
-    }
-];
+const letter = document.getElementById("letterDialog");
 
-const gallery = document.getElementById("gallery");
-const photoDialog = document.getElementById("photoDialog");
-let currentPhoto = 0;
-
-function renderGallery() {
-    gallery.replaceChildren();
-
-    memories.forEach((memory, index) => {
-        const card = document.createElement("button");
-        card.className = "memory";
-
-        const image = document.createElement("img");
-        image.className = "photo";
-        image.alt = memory.title;
-        image.src = memory.src;
-
-        const placeholder = document.createElement("span");
-        placeholder.className = "placeholder";
-        placeholder.textContent = memory.emoji || "📷";
-        placeholder.hidden = true;
-        placeholder.style.display = "none";
-
-        image.onerror = () => {
-            image.style.display = "none";
-            placeholder.hidden = false;
-            placeholder.style.display = "grid";
-        };
-
-        const caption = document.createElement("span");
-        caption.className = "memory-caption";
-
-        const title = document.createElement("strong");
-        title.textContent = memory.title;
-
-        const description = document.createElement("small");
-        description.textContent = memory.description;
-
-        caption.append(title, description);
-        card.append(image, placeholder, caption);
-
-        card.onclick = () => openPhoto(index);
-        gallery.append(card);
-    });
-}
-
-function openPhoto(index) {
-    currentPhoto = (index + memories.length) % memories.length;
-
-    const memory = memories[currentPhoto];
-    const image = document.getElementById("largePhoto");
-
-    image.src = memory.src;
-    image.alt = memory.title;
-    image.style.display = "block";
-
-    image.onerror = () => {
-        image.style.display = "none";
-    };
-
-    document.getElementById("photoTitle").textContent = memory.title;
-    document.getElementById("photoDescription").textContent =
-        memory.description;
-
-    if (!photoDialog.open) photoDialog.showModal();
-}
-
-document.getElementById("photoInput").onchange = function () {
-    for (const file of this.files) {
-        if (!file.type.startsWith("image/")) continue;
-
-        memories.push({
-            src: URL.createObjectURL(file),
-            title: "New Memory",
-            description: file.name,
-            emoji: "❤️"
-        });
-    }
-
-    renderGallery();
-    this.value = "";
+document.getElementById("openLetter").onclick = () => {
+    letter.showModal();
 };
 
-document.getElementById("closePhoto").onclick =
-    () => photoDialog.close();
+document.getElementById("closeLetter").onclick = () => {
+    letter.close();
+};
 
-document.getElementById("prevPhoto").onclick =
-    () => openPhoto(currentPhoto - 1);
+letter.addEventListener("click", (e) => {
+    if (e.target !== letter) return;
 
-document.getElementById("nextPhoto").onclick =
-    () => openPhoto(currentPhoto + 1);
+    const rect = letter.getBoundingClientRect();
 
-renderGallery();
+    if (
+        e.clientX < rect.left ||
+        e.clientX > rect.right ||
+        e.clientY < rect.top ||
+        e.clientY > rect.bottom
+    ) {
+        letter.close();
+    }
+});
 
-// ==================================================
-// 2. LETTER
-// ==================================================
-
-const letterDialog = document.getElementById("letterDialog");
-
-document.getElementById("openLetter").onclick =
-    () => letterDialog.showModal();
-
-document.getElementById("closeLetter").onclick =
-    () => letterDialog.close();
-
-// ==================================================
-// 3. STAR BACKGROUND
-// ==================================================
+/* =========================
+   STAR BACKGROUND
+========================= */
 
 const stars = document.getElementById("stars");
 const starCtx = stars.getContext("2d");
@@ -836,43 +658,50 @@ const starCtx = stars.getContext("2d");
 const canvas = document.getElementById("fireworks");
 const ctx = canvas.getContext("2d");
 
-let width, height;
+let width;
+let height;
 
 function resize() {
-    width = innerWidth;
-    height = innerHeight;
+    width = window.innerWidth;
+    height = window.innerHeight;
 
-    const dpr = Math.min(devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
     for (const c of [stars, canvas]) {
         c.width = width * dpr;
         c.height = height * dpr;
-        c.getContext("2d").setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        c.getContext("2d").setTransform(
+            dpr, 0, 0, dpr, 0, 0
+        );
     }
 
     starCtx.clearRect(0, 0, width, height);
 
-    for (let i = 0; i < width * height / 3500; i++) {
+    for (let i = 0; i < width * height / 3200; i++) {
         starCtx.fillStyle =
             `rgba(255,235,255,${Math.random() * .6 + .2})`;
 
         starCtx.beginPath();
+
         starCtx.arc(
             Math.random() * width,
             Math.random() * height,
             Math.random() * 1.2 + .3,
-            0, Math.PI * 2
+            0,
+            Math.PI * 2
         );
+
         starCtx.fill();
     }
 }
 
-addEventListener("resize", resize);
 resize();
+window.addEventListener("resize", resize);
 
-// ==================================================
-// 4. FIREWORKS
-// ==================================================
+/* =========================
+   FIREWORKS
+========================= */
 
 const colors = [
     "#ff9ed8",
@@ -883,82 +712,48 @@ const colors = [
     "#ffffff"
 ];
 
+const reducedMotion =
+    window.matchMedia("(prefers-reduced-motion: reduce)");
+
 let particles = [];
-let rockets = [];
 let animation = 0;
 let showTimer = null;
-
-const reducedMotion =
-    matchMedia("(prefers-reduced-motion: reduce)");
-
-function randomColor() {
-    return colors[Math.floor(Math.random() * colors.length)];
-}
-
-function startAnimation() {
-    if (!animation) animation = requestAnimationFrame(draw);
-}
 
 function burst(x, y) {
     if (reducedMotion.matches) return;
 
-    const color = randomColor();
-    const count = 90;
+    const color =
+        colors[Math.floor(Math.random() * colors.length)];
 
-    for (let i = 0; i < count; i++) {
-        const angle = i / count * Math.PI * 2;
+    for (let i = 0; i < 100; i++) {
+        const angle = Math.random() * Math.PI * 2;
         const speed = 1.5 + Math.random() * 5;
 
         particles.push({
-            x, y,
+            x: x,
+            y: y,
             vx: Math.cos(angle) * speed,
             vy: Math.sin(angle) * speed,
-            life: 45 + Math.random() * 35,
-            color,
+            life: 50 + Math.random() * 35,
+            color: color,
             trail: []
         });
     }
 
-    startAnimation();
+    if (!animation) {
+        animation = requestAnimationFrame(draw);
+    }
 }
 
 function launch() {
-    if (reducedMotion.matches) return;
-
-    rockets.push({
-        x: width * (.1 + Math.random() * .8),
-        y: height + 10,
-        target: height * (.12 + Math.random() * .4),
-        vx: Math.random() * 1.5 - .75,
-        vy: -8 - Math.random() * 4,
-        color: randomColor()
-    });
-
-    startAnimation();
+    burst(
+        width * (.1 + Math.random() * .8),
+        height * (.1 + Math.random() * .45)
+    );
 }
 
 function draw() {
     ctx.clearRect(0, 0, width, height);
-
-    for (let i = rockets.length - 1; i >= 0; i--) {
-        const r = rockets[i];
-
-        ctx.strokeStyle = r.color;
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(r.x, r.y);
-        ctx.lineTo(r.x - r.vx * 3, r.y + 18);
-        ctx.stroke();
-
-        r.x += r.vx;
-        r.y += r.vy;
-
-        if (r.y <= r.target) {
-            rockets.splice(i, 1);
-            burst(r.x, r.y);
-        }
-    }
-
     ctx.globalCompositeOperation = "lighter";
 
     for (let i = particles.length - 1; i >= 0; i--) {
@@ -966,7 +761,9 @@ function draw() {
 
         p.trail.push([p.x, p.y]);
 
-        if (p.trail.length > 5) p.trail.shift();
+        if (p.trail.length > 5) {
+            p.trail.shift();
+        }
 
         p.x += p.vx;
         p.y += p.vy;
@@ -979,74 +776,95 @@ function draw() {
             continue;
         }
 
-        ctx.globalAlpha = Math.min(1, p.life / 30);
+        ctx.globalAlpha = Math.min(p.life / 30, 1);
         ctx.strokeStyle = p.color;
         ctx.fillStyle = p.color;
-        ctx.lineWidth = 1.7;
+        ctx.lineWidth = 1.8;
 
         ctx.beginPath();
 
-        p.trail.forEach(([x, y], j) => {
-            if (j === 0) ctx.moveTo(x, y);
-            else ctx.lineTo(x, y);
+        p.trail.forEach(([x, y], index) => {
+            if (index === 0) {
+                ctx.moveTo(x, y);
+            } else {
+                ctx.lineTo(x, y);
+            }
         });
 
         ctx.lineTo(p.x, p.y);
         ctx.stroke();
 
         ctx.beginPath();
-        ctx.arc(p.x, p.y, 1.6, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, 1.7, 0, Math.PI * 2);
         ctx.fill();
     }
 
     ctx.globalAlpha = 1;
     ctx.globalCompositeOperation = "source-over";
 
-    if (particles.length || rockets.length) {
+    if (particles.length > 0) {
         animation = requestAnimationFrame(draw);
     } else {
         animation = 0;
     }
 }
 
-// Tap anywhere for fireworks.
-document.addEventListener("pointerdown", e => {
-    if (e.target.closest("button, label, dialog, input")) return;
-    if (document.querySelector("dialog[open]")) return;
+/* =========================
+   CELEBRATE BUTTON
+========================= */
 
-    burst(e.clientX, e.clientY);
-});
-
-// Start or stop the continuous fireworks show.
-document.getElementById("show").onclick = function () {
-    if (showTimer !== null) {
-        clearInterval(showTimer);
-        showTimer = null;
-        this.textContent = "🎆 Fireworks Show";
-    } else {
-        launch();
-        showTimer = setInterval(launch, 700);
-        this.textContent = "■ Stop Fireworks";
-    }
-};
-
-// Celebration button.
 document.getElementById("celebrate").onclick = () => {
-    for (let i = 0; i < 6; i++) {
-        setTimeout(launch, i * 250);
+    for (let i = 0; i < 10; i++) {
+        setTimeout(launch, i * 180);
     }
 
     burst(width * .5, height * .35);
 };
 
-addEventListener("pagehide", () => {
+/* =========================
+   START / STOP SHOW
+========================= */
+
+const showButton = document.getElementById("show");
+
+function stopShow() {
+    clearInterval(showTimer);
+    showTimer = null;
+
+    showButton.textContent = "🎆 Fireworks Show";
+    showButton.setAttribute("aria-pressed", "false");
+}
+
+showButton.onclick = () => {
     if (showTimer !== null) {
-        clearInterval(showTimer);
-        showTimer = null;
-        document.getElementById("show").textContent =
-            "🎆 Fireworks Show";
+        stopShow();
+    } else {
+        launch();
+
+        showTimer = setInterval(launch, 650);
+
+        showButton.textContent = "■ Stop Fireworks";
+        showButton.setAttribute("aria-pressed", "true");
     }
+};
+
+/* =========================
+   TAP ANYWHERE FOR FIREWORKS
+========================= */
+
+document.addEventListener("pointerdown", (e) => {
+    if (e.target.closest("button, dialog, a, input")) {
+        return;
+    }
+
+    if (letter.open) return;
+
+    burst(e.clientX, e.clientY);
 });
+
+/* Stop the show when leaving the page */
+
+window.addEventListener("pagehide", stopShow);
 </script>
 
 </body>
